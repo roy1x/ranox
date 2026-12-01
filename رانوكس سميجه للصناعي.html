@@ -1,0 +1,281 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>رانوكس سميجه للصناعي</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: RTL single column — banner-purple hero band, then contact card, then clients strip. Deliberately one dark look, taken from Ranox's Discord profile. */
+:root{
+  --bg:#120f1c;
+  --surface:#1c1729;
+  --line:#2f2742;
+  --fg:#efeaf7;
+  --muted:#a59cba;
+  --accent:#7b3fe4;
+  --accent-soft:#9c6cf0;
+  --discord:#5865f2;
+  --f-display:"Lalezar","IBM Plex Sans Arabic",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans Arabic",system-ui,"Segoe UI",Tahoma,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.7}
+.wrap{max-width:960px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* hero */
+.hero{
+  margin-top:calc(-1 * env(safe-area-inset-top,0px));
+  padding-top:calc(env(safe-area-inset-top,0px) + 2rem);
+  padding-bottom:5.5rem;
+  background:
+    radial-gradient(120% 90% at 85% 0%, #9a5cf5 0%, transparent 60%),
+    linear-gradient(180deg,#6d34d6 0%, #4b2297 100%);
+  position:relative;overflow:hidden;
+}
+.hero::after{ /* faint machined grid */
+  content:"";position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);
+  background-size:36px 36px;mask-image:linear-gradient(180deg,#000 30%,transparent 95%);pointer-events:none;
+}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:1rem;position:relative;z-index:1}
+.brandmark{font-family:var(--f-display);font-size:1.5rem;letter-spacing:.5px;color:#fff}
+.nav a{color:#fff;text-decoration:none;font-weight:500;font-size:.95rem;border:1px solid rgba(255,255,255,.35);padding:.4rem 1rem;border-radius:999px}
+.nav a:hover,.nav a:focus-visible{background:rgba(255,255,255,.15);outline:none}
+.hero-body{position:relative;z-index:1;margin-top:3.5rem;max-width:640px}
+.eyebrow{font-family:var(--f-mono);font-size:.8rem;letter-spacing:.12em;color:#e3d6ff;direction:ltr;display:inline-block}
+h1{font-family:var(--f-display);font-weight:400;font-size:clamp(2.6rem,8vw,4.6rem);line-height:1.15;margin:.4rem 0 1rem;color:#fff;text-wrap:balance}
+h1 span{display:block;color:#e3d6ff}
+.lead{font-size:1.15rem;color:#f1eaff;max-width:52ch;margin:0 0 2rem}
+.cta{display:inline-flex;align-items:center;gap:.6rem;background:#fff;color:#3b1a7a;font-weight:700;text-decoration:none;padding:.85rem 1.5rem;border-radius:14px;font-size:1.05rem;box-shadow:0 10px 30px rgba(20,5,50,.35)}
+.cta:hover,.cta:focus-visible{transform:translateY(-2px);outline:none}
+.cta svg{width:22px;height:22px;fill:var(--discord)}
+@media (prefers-reduced-motion:no-preference){.cta{transition:transform .2s}}
+
+/* contact card overlapping hero */
+.contact{margin-top:-3.5rem;position:relative;z-index:2}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:1.5rem;display:grid;grid-template-columns:auto 1fr auto;gap:1.25rem;align-items:center;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.avatar{width:84px;height:84px;border-radius:50%;object-fit:cover;border:4px solid var(--bg);outline:2px solid var(--accent)}
+.who{min-width:0}
+.who h2{margin:0;font-size:1.35rem;font-family:var(--f-mono);direction:ltr;text-align:right;font-weight:500}
+.who p{margin:.15rem 0 0;color:var(--muted);font-size:.95rem}
+.handle{font-family:var(--f-mono);direction:ltr;unicode-bidi:isolate;color:var(--fg);user-select:all}
+.actions{display:flex;gap:.6rem;flex-wrap:wrap}
+.btn{font:inherit;font-weight:500;cursor:pointer;border-radius:12px;padding:.65rem 1.1rem;border:1px solid var(--line);background:transparent;color:var(--fg);text-decoration:none;display:inline-flex;align-items:center;gap:.5rem}
+.btn.primary{background:var(--discord);border-color:var(--discord);color:#fff}
+.btn:hover,.btn:focus-visible{border-color:var(--accent-soft);outline:none}
+.btn.primary:hover,.btn.primary:focus-visible{filter:brightness(1.1)}
+.toast{color:var(--accent-soft);font-size:.85rem;min-height:1.3em;margin:.6rem 0 0;text-align:left}
+
+/* sections */
+section{padding-block:3.5rem}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1.5rem}
+h3{font-family:var(--f-display);font-weight:400;font-size:2rem;margin:0}
+.sec-head p{margin:0;color:var(--muted)}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;list-style:none;padding:0;margin:0;counter-reset:s}
+.steps li{border-top:2px solid var(--accent);padding-top:1rem;counter-increment:s}
+.steps li::before{content:counter(s);font-family:var(--f-mono);color:var(--accent-soft);font-size:.9rem}
+.steps b{display:block;font-size:1.1rem;margin:.2rem 0}
+.steps span{color:var(--muted);font-size:.95rem}
+
+.clients{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+.client{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:1.4rem;display:flex;gap:1rem;align-items:center}
+.mono{width:64px;height:64px;flex:none;border-radius:16px;display:grid;place-items:center;font-family:var(--f-display);font-size:2rem;color:#fff;background:linear-gradient(135deg,var(--accent),#3a1a80)}
+.client:nth-child(2) .mono{background:linear-gradient(135deg,#c08a2c,#6b4310)}
+.client h4{margin:0;font-size:1.4rem;font-family:var(--f-display);font-weight:400}
+.client p{margin:.1rem 0 0;color:var(--muted);font-size:.95rem}
+.tag{display:inline-block;margin-top:.4rem;font-size:.75rem;letter-spacing:.06em;color:var(--accent-soft);border:1px solid var(--line);border-radius:999px;padding:.1rem .6rem}
+
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.plan{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:1.4rem;display:flex;flex-direction:column;gap:.8rem;min-width:0}
+.plan.hot{border-color:var(--accent)}
+.plan h4{margin:0;font-family:var(--f-display);font-weight:400;font-size:1.5rem;display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+.badge{font-family:var(--f-body);font-size:.72rem;background:var(--accent);color:#fff;border-radius:999px;padding:.1rem .6rem}
+.price{display:flex;align-items:baseline;gap:.6rem;direction:ltr;justify-content:flex-end;font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.price .now{font-size:2rem;color:var(--fg)}
+.price .was{color:var(--muted);text-decoration:line-through;font-size:1rem}
+.plan ul{list-style:none;padding:0;margin:0;display:grid;gap:.35rem;color:var(--muted);font-size:.95rem;flex:1}
+.plan li::before{content:"✓ ";color:var(--accent-soft)}
+.plan .btn{justify-content:center}
+.coupon{margin-top:1.25rem;background:var(--surface);border:1px dashed var(--accent);border-radius:18px;padding:1.2rem 1.4rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.coupon label{font-weight:700}
+.coupon .field{display:flex;gap:.5rem;flex:1;min-width:220px}
+.coupon input{flex:1;min-width:0;font:inherit;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:12px;padding:.6rem .9rem}
+.coupon input:focus-visible{outline:2px solid var(--accent-soft);outline-offset:1px}
+.coupon-msg{width:100%;margin:0;font-size:.95rem;min-height:1.4em}
+.coupon-msg.ok{color:#7ee2a8}
+.coupon-msg.bad{color:#ff9a9a}
+
+footer{border-top:1px solid var(--line);padding-block:1.5rem 2rem;color:var(--muted);font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+
+@media (max-width:640px){
+  .card{grid-template-columns:auto 1fr}
+  .actions{grid-column:1 / -1}
+  .actions .btn{flex:1;justify-content:center}
+  .steps{grid-template-columns:1fr}
+  .clients{grid-template-columns:1fr}
+  .plans{grid-template-columns:1fr}
+  .toast{text-align:center}
+}
+</style>
+
+<div dir="rtl" lang="ar">
+<header class="hero">
+  <div class="wrap">
+    <nav class="nav">
+      <div class="brandmark">رانوكس</div>
+      <a href="#prices">الأسعار</a>
+    </nav>
+    <div class="hero-body">
+      <div class="eyebrow">RANOX · SMEJA</div>
+      <h1>رانوكس سميجه<span>للصناعي</span></h1>
+      <p class="lead">شغل نظيف وتسليم سريع وتعامل مضمون. كل الطلبات والاستفسارات عن طريق الديسكورد مباشرة.</p>
+      <a class="cta" href="#buy">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18a19.8 19.8 0 0 0 6 3l1.3-2a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12.2 0l.5.4-2 1 1.3 2a19.7 19.7 0 0 0 6-3c.5-5.1-.9-9.6-3.6-13.6ZM8 15.3c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.5 8 10.5s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg>
+        اطلب الآن عبر ديسكورد
+      </a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap contact" id="buy">
+    <div class="card">
+      <img class="avatar" id="avatar" alt="صورة رانوكس" src="data:image/jpeg;base64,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">
+      <div class="who">
+        <h2>ranox.xx9</h2>
+        <p>يوزر الديسكورد: <span class="handle" id="handle">morad985</span></p>
+      </div>
+      <div class="actions">
+        <button class="btn primary" id="copy" type="button">نسخ اليوزر</button>
+        <a class="btn" href="https://discord.com/app" target="_blank" rel="noopener">افتح ديسكورد</a>
+      </div>
+    </div>
+    <p class="toast" id="toast" role="status" aria-live="polite"></p>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <h3>طريقة الشراء</h3>
+        <p>ثلاث خطوات وتكون جاهز</p>
+      </div>
+      <ol class="steps">
+        <li><b>انسخ اليوزر</b><span>انسخ <span class="handle">morad985</span> وضيفه على ديسكورد.</span></li>
+        <li><b>ابعث طلبك</b><span>احكيلنا أي باقة بدك، وإذا معك كود خصم اذكره بالرسالة.</span></li>
+        <li><b>استلم</b><span>بعد التأكيد بنسلمك طلبك بأسرع وقت.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section style="padding-top:0" id="prices">
+    <div class="wrap">
+      <div class="sec-head">
+        <h3>الأسعار</h3>
+        <p>عندك كود خصم؟ حطه تحت</p>
+      </div>
+      <div class="plans">
+        <article class="plan">
+          <h4>الأساسي</h4>
+          <div class="price"><span class="now" data-base="10">$10</span><span class="was" hidden></span></div>
+          <ul><li>طلب واحد</li><li>تسليم خلال 48 ساعة</li><li>دعم عبر ديسكورد</li></ul>
+          <a class="btn" href="#buy">اطلب الأساسي</a>
+        </article>
+        <article class="plan hot">
+          <h4>المتقدم <span class="badge">الأكثر طلباً</span></h4>
+          <div class="price"><span class="now" data-base="25">$25</span><span class="was" hidden></span></div>
+          <ul><li>3 طلبات</li><li>تسليم خلال 24 ساعة</li><li>تعديل مجاني مرة وحدة</li><li>دعم عبر ديسكورد</li></ul>
+          <a class="btn primary" href="#buy">اطلب المتقدم</a>
+        </article>
+        <article class="plan">
+          <h4>الاحترافي</h4>
+          <div class="price"><span class="now" data-base="45">$45</span><span class="was" hidden></span></div>
+          <ul><li>6 طلبات</li><li>تسليم بنفس اليوم</li><li>تعديلات غير محدودة</li><li>أولوية بالدعم</li></ul>
+          <a class="btn" href="#buy">اطلب الاحترافي</a>
+        </article>
+      </div>
+      <form class="coupon" id="couponForm" autocomplete="off">
+        <label for="couponInput">كود الخصم</label>
+        <div class="field">
+          <input id="couponInput" type="text" placeholder="مثلاً: سلطان">
+          <button class="btn primary" type="submit">تطبيق</button>
+        </div>
+        <p class="coupon-msg" id="couponMsg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <h3>أبرز عملائنا</h3>
+        <p>ناس وثقوا فينا</p>
+      </div>
+      <div class="clients">
+        <article class="client">
+          <div class="mono" aria-hidden="true">ه</div>
+          <div>
+            <h4>هاز</h4>
+            <p>من أبرز عملاء رانوكس</p>
+            <span class="tag">عميل مميز</span>
+          </div>
+        </article>
+        <article class="client">
+          <div class="mono" aria-hidden="true">س</div>
+          <div>
+            <h4>سلطان</h4>
+            <p>من أبرز عملاء رانوكس</p>
+            <span class="tag">كود سلطان = خصم 25%</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© رانوكس سميجه للصناعي</span>
+    <span>للشراء: ديسكورد <span class="handle">morad985</span></span>
+  </div>
+</footer>
+</div>
+
+<script>
+(function(){
+  var btn=document.getElementById('copy'),toast=document.getElementById('toast'),h=document.getElementById('handle');
+  function say(t){toast.textContent=t;clearTimeout(say.t);say.t=setTimeout(function(){toast.textContent=''},2500)}
+  function selectIt(){var r=document.createRange();r.selectNodeContents(h);var s=getSelection();s.removeAllRanges();s.addRange(r)}
+  btn.addEventListener('click',function(){
+    var v=h.textContent.trim();
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(v).then(function(){say('تم نسخ اليوزر: '+v)},function(){selectIt();say('اليوزر محدد، انسخه يدوياً')});
+    }else{selectIt();say('اليوزر محدد، انسخه يدوياً')}
+  });
+
+  var form=document.getElementById('couponForm'),inp=document.getElementById('couponInput'),msg=document.getElementById('couponMsg');
+  var CODES={'سلطان':25,'sultan':25};
+  function norm(s){return s.trim().toLowerCase().replace(/\s+/g,'').replace(/[أإآ]/g,'ا')}
+  function fmt(n){return '$'+(Math.round(n*100)/100).toString()}
+  function apply(pct){
+    document.querySelectorAll('.price').forEach(function(p){
+      var now=p.querySelector('.now'),was=p.querySelector('.was'),base=+now.dataset.base;
+      if(pct){now.textContent=fmt(base*(1-pct/100));was.textContent=fmt(base);was.hidden=false}
+      else{now.textContent=fmt(base);was.hidden=true}
+    });
+  }
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var c=norm(inp.value);
+    if(!c){apply(0);msg.className='coupon-msg';msg.textContent='اكتب الكود أول.';return}
+    var pct=CODES[c];
+    if(pct){apply(pct);msg.className='coupon-msg ok';msg.textContent='تم تفعيل كود سلطان، خصم '+pct+'% على كل الباقات. اذكر الكود لما تطلب على ديسكورد.'}
+    else{apply(0);msg.className='coupon-msg bad';msg.textContent='الكود غير صحيح. تأكد منه وجرب مرة ثانية.'}
+  });
+})();
+</script>
+
+</body></html>
