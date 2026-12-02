@@ -125,6 +125,21 @@ legend{font-weight:700;font-size:1.05rem;margin-bottom:.7rem;padding:0}
 .summary .cform .btn{width:auto}
 .hint{margin:0;color:var(--muted);font-size:.85rem;text-align:center}
 
+.ticker{direction:ltr;margin-bottom:3.5rem}
+.ticker .sec-head{direction:rtl}
+.tk-view{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.tk-track{display:flex;width:max-content;animation:tkrun 40s linear infinite}
+.tk-track:hover{animation-play-state:paused}
+.tk-group{display:flex;flex:none;gap:1rem;padding-right:1rem}
+.tk{direction:rtl;flex:none;width:250px;display:grid;grid-template-columns:auto 1fr;gap:.2rem .9rem;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:1rem 1.1rem}
+.tk .mono{width:50px;height:50px;font-size:1.5rem;border-radius:14px;grid-row:span 2}
+.tk b{font-size:1.1rem;font-weight:700;align-self:end}
+.tk .w{color:var(--muted);font-size:.9rem;line-height:1.4;align-self:start}
+.tk em{grid-column:1 / -1;justify-self:start;margin-top:.5rem;font-style:normal;font-family:var(--f-mono);font-size:.8rem;color:var(--accent-soft);border:1px solid var(--line);border-radius:999px;padding:.1rem .7rem;direction:rtl}
+.tk-label{display:none}
+@keyframes tkrun{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@media (prefers-reduced-motion:reduce){.tk-track{animation:none}.tk-view{overflow-x:auto}}
+
 footer{border-top:1px solid var(--line);padding-block:1.5rem 2rem;color:var(--muted);font-size:.9rem}
 footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 
@@ -250,6 +265,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
       </div>
     </div>
   </section>
+
+  <div class="ticker" role="region" aria-label="آخر الزبائن">
+    <div class="wrap"><div class="sec-head"><h3>آخر الزبائن</h3><p>شو اشتروا مؤخراً</p></div></div>
+    <div class="tk-view"><div class="tk-track" id="tkTrack"><div class="tk-group"><div class="tk"><div class="mono" aria-hidden="true">ل</div><b>لوكا</b><span class="w">ديناصور برائحة الفراولة</span><em>1.5 متر</em></div><div class="tk"><div class="mono" aria-hidden="true">س</div><b>سلطان</b><span class="w">حصان برائحة الفانيلا</span><em>2 متر</em></div><div class="tk"><div class="mono" aria-hidden="true">ه</div><b>هاز</b><span class="w">فيل برائحة المانجو</span><em>1 متر</em></div><div class="tk"><div class="mono" aria-hidden="true">و</div><b>وجدي</b><span class="w">فضائي برائحة العنب</span><em>80 سم</em></div><div class="tk"><div class="mono" aria-hidden="true">ن</div><b>نسيم</b><span class="w">باندا برائحة الشوكولاتة</span><em>50 سم</em></div></div></div></div>
+  </div>
 </main>
 
 <footer>
@@ -340,5 +360,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(ok,fail)}else{fail()}
   });
   update();
+  var tr=document.getElementById('tkTrack'),g=tr.firstElementChild,c=g.cloneNode(true);c.setAttribute('aria-hidden','true');tr.appendChild(c);
 })();
 </script>
