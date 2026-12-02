@@ -1,4 +1,3 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>رانوكس سميجه للصناعي</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -88,25 +87,43 @@ h3{font-family:var(--f-display);font-weight:400;font-size:2rem;margin:0}
 .client p{margin:.1rem 0 0;color:var(--muted);font-size:.95rem}
 .tag{display:inline-block;margin-top:.4rem;font-size:.75rem;letter-spacing:.06em;color:var(--accent-soft);border:1px solid var(--line);border-radius:999px;padding:.1rem .6rem}
 
-.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
-.plan{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:1.4rem;display:flex;flex-direction:column;gap:.8rem;min-width:0}
-.plan.hot{border-color:var(--accent)}
-.plan h4{margin:0;font-family:var(--f-display);font-weight:400;font-size:1.5rem;display:flex;justify-content:space-between;align-items:center;gap:.5rem}
-.badge{font-family:var(--f-body);font-size:.72rem;background:var(--accent);color:#fff;border-radius:999px;padding:.1rem .6rem}
-.price{display:flex;align-items:baseline;gap:.6rem;direction:ltr;justify-content:flex-end;font-family:var(--f-mono);font-variant-numeric:tabular-nums}
-.price .now{font-size:2rem;color:var(--fg)}
-.price .was{color:var(--muted);text-decoration:line-through;font-size:1rem}
-.plan ul{list-style:none;padding:0;margin:0;display:grid;gap:.35rem;color:var(--muted);font-size:.95rem;flex:1}
-.plan li::before{content:"✓ ";color:var(--accent-soft)}
-.plan .btn{justify-content:center}
-.coupon{margin-top:1.25rem;background:var(--surface);border:1px dashed var(--accent);border-radius:18px;padding:1.2rem 1.4rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
-.coupon label{font-weight:700}
-.coupon .field{display:flex;gap:.5rem;flex:1;min-width:220px}
-.coupon input{flex:1;min-width:0;font:inherit;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:12px;padding:.6rem .9rem}
-.coupon input:focus-visible{outline:2px solid var(--accent-soft);outline-offset:1px}
-.coupon-msg{width:100%;margin:0;font-size:.95rem;min-height:1.4em}
+.shop{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:1.5rem;align-items:start}
+.opts{display:grid;gap:1.6rem;min-width:0}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{font-weight:700;font-size:1.05rem;margin-bottom:.7rem;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:.55rem}
+.chip{position:relative;cursor:pointer;display:inline-flex;flex-direction:column;gap:.05rem;border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:.55rem 1rem;min-width:84px;text-align:center}
+.chip input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chip b{font-weight:500}
+.chip small{color:var(--muted);font-size:.75rem;unicode-bidi:plaintext}
+.chip.on{border-color:var(--accent-soft);background:color-mix(in srgb,var(--accent) 22%,var(--surface))}
+.chip:focus-within{outline:2px solid var(--accent-soft);outline-offset:2px}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.qty button{font:inherit;font-size:1.3rem;width:46px;height:44px;background:transparent;border:0;color:var(--fg);cursor:pointer}
+.qty button:focus-visible{outline:2px solid var(--accent-soft);border-radius:12px}
+.qty output{min-width:2.5rem;text-align:center;font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.summary{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:1.4rem;display:grid;gap:1rem;position:sticky;top:1rem;min-width:0}
+.summary>*{min-width:0}
+.cform .field{min-width:0}
+.summary h4{margin:0;font-family:var(--f-display);font-weight:400;font-size:1.5rem}
+.lines{margin:0;display:grid;gap:.45rem}
+.lines div{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px dashed var(--line);padding-bottom:.4rem}
+.lines dt{color:var(--muted)}
+.lines dd{margin:0;font-weight:500}
+.price{display:flex;align-items:baseline;gap:.7rem;direction:ltr;justify-content:flex-end;font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.price .now{font-size:2.3rem}
+.price .was{color:var(--muted);text-decoration:line-through}
+.cform{display:grid;gap:.5rem}
+.cform label{font-weight:500;font-size:.95rem}
+.cform .field{display:flex;gap:.5rem}
+.cform input{flex:1;min-width:0;font:inherit;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:12px;padding:.6rem .9rem}
+.cform input:focus-visible{outline:2px solid var(--accent-soft);outline-offset:1px}
+.coupon-msg{margin:0;font-size:.9rem;min-height:1.3em}
 .coupon-msg.ok{color:#7ee2a8}
 .coupon-msg.bad{color:#ff9a9a}
+.summary .btn{justify-content:center;width:100%}
+.summary .cform .btn{width:auto}
+.hint{margin:0;color:var(--muted);font-size:.85rem;text-align:center}
 
 footer{border-top:1px solid var(--line);padding-block:1.5rem 2rem;color:var(--muted);font-size:.9rem}
 footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
@@ -117,7 +134,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
   .actions .btn{flex:1;justify-content:center}
   .steps{grid-template-columns:1fr}
   .clients{grid-template-columns:1fr}
-  .plans{grid-template-columns:1fr}
+  .shop{grid-template-columns:minmax(0,1fr)}
+  .summary{position:static}
   .toast{text-align:center}
 }
 </style>
@@ -164,8 +182,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
         <p>ثلاث خطوات وتكون جاهز</p>
       </div>
       <ol class="steps">
-        <li><b>انسخ اليوزر</b><span>انسخ <span class="handle">morad985</span> وضيفه على ديسكورد.</span></li>
-        <li><b>ابعث طلبك</b><span>احكيلنا أي باقة بدك، وإذا معك كود خصم اذكره بالرسالة.</span></li>
+        <li><b>اختار منتجك</b><span>الشكل والمقاس والرائحة، والسعر بيظهر فوراً.</span></li>
+        <li><b>ابعث طلبك</b><span>اختار منتجك من الأسفل وانسخ الطلب وابعته لنا على ديسكورد.</span></li>
         <li><b>استلم</b><span>بعد التأكيد بنسلمك طلبك بأسرع وقت.</span></li>
       </ol>
     </div>
@@ -174,37 +192,35 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
   <section style="padding-top:0" id="prices">
     <div class="wrap">
       <div class="sec-head">
-        <h3>الأسعار</h3>
-        <p>عندك كود خصم؟ حطه تحت</p>
+        <h3>المنتجات والأسعار</h3>
+        <p>اختار الشكل والمقاس والرائحة والسعر بيتحسب لحاله</p>
       </div>
-      <div class="plans">
-        <article class="plan">
-          <h4>الأساسي</h4>
-          <div class="price"><span class="now" data-base="10">$10</span><span class="was" hidden></span></div>
-          <ul><li>طلب واحد</li><li>تسليم خلال 48 ساعة</li><li>دعم عبر ديسكورد</li></ul>
-          <a class="btn" href="#buy">اطلب الأساسي</a>
-        </article>
-        <article class="plan hot">
-          <h4>المتقدم <span class="badge">الأكثر طلباً</span></h4>
-          <div class="price"><span class="now" data-base="25">$25</span><span class="was" hidden></span></div>
-          <ul><li>3 طلبات</li><li>تسليم خلال 24 ساعة</li><li>تعديل مجاني مرة وحدة</li><li>دعم عبر ديسكورد</li></ul>
-          <a class="btn primary" href="#buy">اطلب المتقدم</a>
-        </article>
-        <article class="plan">
-          <h4>الاحترافي</h4>
-          <div class="price"><span class="now" data-base="45">$45</span><span class="was" hidden></span></div>
-          <ul><li>6 طلبات</li><li>تسليم بنفس اليوم</li><li>تعديلات غير محدودة</li><li>أولوية بالدعم</li></ul>
-          <a class="btn" href="#buy">اطلب الاحترافي</a>
-        </article>
-      </div>
-      <form class="coupon" id="couponForm" autocomplete="off">
-        <label for="couponInput">كود الخصم</label>
-        <div class="field">
-          <input id="couponInput" type="text" placeholder="مثلاً: سلطان">
-          <button class="btn primary" type="submit">تطبيق</button>
+      <div class="shop">
+        <div class="opts">
+          <fieldset><legend>الشكل</legend><div class="chips" id="gAnimal"></div></fieldset>
+          <fieldset><legend>المقاس</legend><div class="chips" id="gSize"></div></fieldset>
+          <fieldset><legend>الرائحة</legend><div class="chips" id="gScent"></div></fieldset>
+          <fieldset><legend>الكمية</legend>
+            <div class="qty"><button type="button" id="qPlus" aria-label="زيادة">+</button><output id="qVal" aria-live="polite">1</output><button type="button" id="qMinus" aria-label="نقصان">−</button></div>
+          </fieldset>
         </div>
-        <p class="coupon-msg" id="couponMsg" role="status" aria-live="polite"></p>
-      </form>
+        <aside class="summary" aria-label="ملخص الطلب">
+          <h4>طلبك</h4>
+          <dl class="lines" id="lines"></dl>
+          <div class="price"><span class="now" id="total">$0</span><span class="was" id="was" hidden></span></div>
+          <form class="cform" id="couponForm" autocomplete="off">
+            <label for="couponInput">كود الخصم</label>
+            <div class="field">
+              <input id="couponInput" type="text" placeholder="مثلاً: سلطان">
+              <button class="btn" type="submit">تطبيق</button>
+            </div>
+            <p class="coupon-msg" id="couponMsg" role="status" aria-live="polite"></p>
+          </form>
+          <button class="btn primary" id="copyOrder" type="button">نسخ الطلب</button>
+          <a class="btn" href="https://discord.com/app" target="_blank" rel="noopener">افتح ديسكورد وابعت الطلب</a>
+          <p class="hint">الصق الطلب برسالة خاصة لـ <span class="handle">morad985</span></p>
+        </aside>
+      </div>
     </div>
   </section>
 
@@ -256,26 +272,73 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
     }else{selectIt();say('اليوزر محدد، انسخه يدوياً')}
   });
 
-  var form=document.getElementById('couponForm'),inp=document.getElementById('couponInput'),msg=document.getElementById('couponMsg');
+  var ANIMALS=[['فيل',0],['ديناصور',3],['دب',0],['أرنب',0],['زرافة',4],['باندا',2],['حمار',0],['حصان',3],['فضائي',4],['طبيعي',0]];
+  var SIZES=[[5,2],[10,4],[20,6],[30,8],[50,15],[80,28],[100,40],[150,70],[200,110]];
+  var SCENTS=[['بدون رائحة',0],['فراولة',2],['فانيلا',2],['عنب',2],['مانجو',2],['بطيخ',2],['شوكولاتة',2],['توت',2]];
   var CODES={'سلطان':25,'sultan':25};
-  function norm(s){return s.trim().toLowerCase().replace(/\s+/g,'').replace(/[أإآ]/g,'ا')}
+  var st={a:0,s:5,c:1,q:1,pct:0,code:''};
+  function sizeLabel(cm){return cm>=100?(cm===100?'1 متر':cm/100+' متر'):cm+' سم'}
   function fmt(n){return '$'+(Math.round(n*100)/100).toString()}
-  function apply(pct){
-    document.querySelectorAll('.price').forEach(function(p){
-      var now=p.querySelector('.now'),was=p.querySelector('.was'),base=+now.dataset.base;
-      if(pct){now.textContent=fmt(base*(1-pct/100));was.textContent=fmt(base);was.hidden=false}
-      else{now.textContent=fmt(base);was.hidden=true}
+  function norm(x){return x.trim().toLowerCase().replace(/\s+/g,'').replace(/[أإآ]/g,'ا')}
+  function build(id,items,key,label,sub){
+    var box=document.getElementById(id);
+    items.forEach(function(it,i){
+      var l=document.createElement('label');l.className='chip';
+      var inp=document.createElement('input');inp.type='radio';inp.name=id;inp.value=i;
+      inp.addEventListener('change',function(){st[key]=i;update()});
+      var b=document.createElement('b');b.textContent=label(it);
+      l.appendChild(inp);l.appendChild(b);
+      var t=sub(it);if(t){var sm=document.createElement('small');sm.textContent=t;l.appendChild(sm)}
+      box.appendChild(l);
     });
   }
+  build('gAnimal',ANIMALS,'a',function(i){return i[0]},function(){return ''});
+  build('gSize',SIZES,'s',function(i){return sizeLabel(i[0])},function(i){return '$'+i[1]});
+  build('gScent',SCENTS,'c',function(i){return i[0]},function(i){return i[1]?'+$'+i[1]:'مجاني'});
+  function unit(){return SIZES[st.s][1]+ANIMALS[st.a][1]+SCENTS[st.c][1]}
+  function lines(rows){
+    var dl=document.getElementById('lines');dl.textContent='';
+    rows.forEach(function(r){var d=document.createElement('div'),t=document.createElement('dt'),v=document.createElement('dd');t.textContent=r[0];v.textContent=r[1];d.appendChild(t);d.appendChild(v);dl.appendChild(d)});
+  }
+  function update(){
+    ['gAnimal','gSize','gScent'].forEach(function(id,n){
+      var k=['a','s','c'][n];
+      document.getElementById(id).querySelectorAll('.chip').forEach(function(l,i){
+        var on=i===st[k];l.classList.toggle('on',on);l.querySelector('input').checked=on;
+      });
+    });
+    document.getElementById('qVal').textContent=st.q;
+    var base=unit()*st.q,tot=base*(1-st.pct/100);
+    var rows=[['الشكل',ANIMALS[st.a][0]],['المقاس',sizeLabel(SIZES[st.s][0])],['الرائحة',SCENTS[st.c][0]],['الكمية',String(st.q)]];
+    if(st.pct)rows.push(['الخصم',st.pct+'%']);
+    lines(rows);
+    document.getElementById('total').textContent=fmt(tot);
+    var w=document.getElementById('was');w.textContent=fmt(base);w.hidden=!st.pct;
+  }
+  document.getElementById('qPlus').addEventListener('click',function(){if(st.q<20){st.q++;update()}});
+  document.getElementById('qMinus').addEventListener('click',function(){if(st.q>1){st.q--;update()}});
+
+  var form=document.getElementById('couponForm'),inp=document.getElementById('couponInput'),msg=document.getElementById('couponMsg');
   form.addEventListener('submit',function(e){
     e.preventDefault();
     var c=norm(inp.value);
-    if(!c){apply(0);msg.className='coupon-msg';msg.textContent='اكتب الكود أول.';return}
+    if(!c){st.pct=0;st.code='';msg.className='coupon-msg';msg.textContent='اكتب الكود أول.';update();return}
     var pct=CODES[c];
-    if(pct){apply(pct);msg.className='coupon-msg ok';msg.textContent='تم تفعيل كود سلطان، خصم '+pct+'% على كل الباقات. اذكر الكود لما تطلب على ديسكورد.'}
-    else{apply(0);msg.className='coupon-msg bad';msg.textContent='الكود غير صحيح. تأكد منه وجرب مرة ثانية.'}
+    if(pct){st.pct=pct;st.code=inp.value.trim();msg.className='coupon-msg ok';msg.textContent='تم تفعيل الكود، خصم '+pct+'%.'}
+    else{st.pct=0;st.code='';msg.className='coupon-msg bad';msg.textContent='الكود غير صحيح، جرب مرة ثانية.'}
+    update();
   });
+
+  document.getElementById('copyOrder').addEventListener('click',function(){
+    var base=unit()*st.q,tot=base*(1-st.pct/100);
+    var t=['طلب جديد من موقع رانوكس سميجه للصناعي','الشكل: '+ANIMALS[st.a][0],'المقاس: '+sizeLabel(SIZES[st.s][0]),'الرائحة: '+SCENTS[st.c][0],'الكمية: '+st.q];
+    if(st.pct)t.push('كود الخصم: '+st.code+' ('+st.pct+'%)');
+    t.push('السعر: '+fmt(tot));
+    var text=t.join('\n');
+    function ok(){say('تم نسخ الطلب، الصقه على ديسكورد')}
+    function fail(){var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();var good=false;try{good=document.execCommand('copy')}catch(x){}document.body.removeChild(ta);say(good?'تم نسخ الطلب، الصقه على ديسكورد':'ما قدرت انسخ، اكتب طلبك يدوياً')}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(ok,fail)}else{fail()}
+  });
+  update();
 })();
 </script>
-
-</body></html>
