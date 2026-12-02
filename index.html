@@ -140,6 +140,19 @@ legend{font-weight:700;font-size:1.05rem;margin-bottom:.7rem;padding:0}
 @keyframes tkrun{from{transform:translateX(-50%)}to{transform:translateX(0)}}
 @media (prefers-reduced-motion:reduce){.tk-track{animation:none}.tk-view{overflow-x:auto}}
 
+.tabs{display:inline-flex;border:1px solid var(--line);border-radius:14px;padding:4px;background:var(--surface);gap:4px;width:max-content;max-width:100%}
+.tab{font:inherit;font-weight:700;cursor:pointer;border:0;background:transparent;color:var(--muted);padding:.55rem 1.6rem;border-radius:10px}
+.tab[aria-pressed="true"]{background:var(--accent);color:#fff}
+.tab:focus-visible{outline:2px solid var(--accent-soft);outline-offset:2px}
+.dot{display:inline-block;width:22px;height:22px;border-radius:50%;border:2px solid rgba(255,255,255,.25);margin-bottom:.15rem}
+.gate{position:fixed;inset:0;z-index:50;background:rgba(10,7,18,.97);display:grid;place-items:center;padding:1rem}
+.gate[hidden]{display:none}
+.gate-box{max-width:420px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:1.8rem;text-align:center;display:grid;gap:1rem}
+.gate-box h2{margin:0;font-family:var(--f-display);font-weight:400;font-size:2rem}
+.gate-box p{margin:0;color:var(--muted)}
+.gate-actions{display:grid;gap:.6rem}
+.gate-actions .btn{justify-content:center}
+
 footer{border-top:1px solid var(--line);padding-block:1.5rem 2rem;color:var(--muted);font-size:.9rem}
 footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 
@@ -208,13 +221,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
     <div class="wrap">
       <div class="sec-head">
         <h3>المنتجات والأسعار</h3>
-        <p>اختار الشكل والمقاس والرائحة والسعر بيتحسب لحاله</p>
+        <p>اختار القسم والخيارات والسعر بيتحسب لحاله</p>
       </div>
       <div class="shop">
         <div class="opts">
-          <fieldset><legend>الشكل</legend><div class="chips" id="gAnimal"></div></fieldset>
-          <fieldset><legend>المقاس</legend><div class="chips" id="gSize"></div></fieldset>
-          <fieldset><legend>الرائحة</legend><div class="chips" id="gScent"></div></fieldset>
+          <div class="tabs" role="group" aria-label="القسم">
+            <button class="tab" id="tabM" type="button" aria-pressed="true">رجالي</button>
+            <button class="tab" id="tabF" type="button" aria-pressed="false">نسائي</button>
+          </div>
+          <div class="opts" id="groups"></div>
           <fieldset><legend>الكمية</legend>
             <div class="qty"><button type="button" id="qPlus" aria-label="زيادة">+</button><output id="qVal" aria-live="polite">1</output><button type="button" id="qMinus" aria-label="نقصان">−</button></div>
           </fieldset>
@@ -251,7 +266,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
           <div>
             <h4>هاز</h4>
             <p>من أبرز عملاء رانوكس</p>
-            <span class="tag">عميل مميز</span>
+            <span class="tag">كود هاز = خصم 30%</span>
           </div>
         </article>
         <article class="client">
@@ -274,10 +289,21 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 
 <footer>
   <div class="wrap">
-    <span>© رانوكس سميجه للصناعي</span>
+    <span>© رانوكس سميجه للصناعي · للبالغين +18 فقط</span>
     <span>للشراء: ديسكورد <span class="handle">morad985</span></span>
   </div>
 </footer>
+</div>
+
+<div class="gate" id="gate" dir="rtl" lang="ar" role="dialog" aria-modal="true" aria-labelledby="gt">
+  <div class="gate-box">
+    <h2 id="gt">للبالغين فقط</h2>
+    <p>هذا الموقع فيه منتجات للبالغين. لازم يكون عمرك 18 سنة أو أكثر لتكمل.</p>
+    <div class="gate-actions">
+      <button class="btn primary" id="gateYes" type="button">عمري 18 سنة أو أكثر</button>
+      <a class="btn" href="https://www.google.com">خروج</a>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -292,49 +318,102 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
     }else{selectIt();say('اليوزر محدد، انسخه يدوياً')}
   });
 
-  var ANIMALS=[['فيل',0],['ديناصور',3],['دب',0],['أرنب',0],['زرافة',4],['باندا',2],['حمار',0],['حصان',3],['فضائي',4],['طبيعي',0]];
-  var SIZES=[[5,2],[10,4],[20,6],[30,8],[50,15],[80,28],[100,40],[150,70],[200,110]];
-  var SCENTS=[['بدون رائحة',0],['فراولة',2],['فانيلا',2],['عنب',2],['مانجو',2],['بطيخ',2],['شوكولاتة',2],['توت',2]];
-  var CODES={'سلطان':25,'sultan':25};
-  var st={a:0,s:5,c:1,q:1,pct:0,code:''};
+  var MALE={
+    animal:[['فيل',0],['ديناصور',3],['دب',0],['أرنب',0],['زرافة',4],['باندا',2],['حمار',0],['حصان',3],['فضائي',4],['طبيعي',0]],
+    size:[[5,2],[10,4],[20,6],[30,8],[50,15],[80,28],[100,40],[150,70],[200,110]],
+    scent:[['بدون رائحة',0],['فراولة',2],['فانيلا',2],['عنب',2],['مانجو',2],['بطيخ',2],['شوكولاتة',2],['توت',2],['نكهة النقانق',2]]
+  };
+  var FEM={
+    kind:['مجسم كامل','عضو واحد'],
+    mat:[['بلاستيك',1],['قريب للطبيعي',1.6],['جلد',1.3]],
+    shape:['الدائري','القلب المقلوب','المربع','حرف V','حرف A'],
+    full:[[100,120],[130,180],[150,240],[165,300]],
+    part:[['صغير',15],['وسط',25],['كبير',40],['كبير جداً',60]],
+    skin:[['فاتح','#f2d3bd'],['قمحي','#e0b48f'],['برونزي','#b9835a'],['أسمر','#8a5a3c'],['داكن','#5a3828']],
+    scent:[['بدون رائحة',0],['فراولة',3],['فانيلا',3],['ورد',3],['جوز الهند',3],['عنبر',3]]
+  };
+  var CODES={'سلطان':25,'sultan':25,'هاز':30,'haz':30};
+  var st={cat:'m',sel:{m:{animal:0,size:5,scent:1},f:{kind:0,mat:0,shape:0,size:1,skin:1,scent:1}},q:1,pct:0,code:''};
+  function cur(){return st.sel[st.cat]}
   function sizeLabel(cm){return cm>=100?(cm===100?'1 متر':cm/100+' متر'):cm+' سم'}
   function fmt(n){return '$'+(Math.round(n*100)/100).toString()}
   function norm(x){return x.trim().toLowerCase().replace(/\s+/g,'').replace(/[أإآ]/g,'ا')}
-  function build(id,items,key,label,sub){
-    var box=document.getElementById(id);
-    items.forEach(function(it,i){
+  function groups(){
+    if(st.cat==='m'){
+      return [
+        {k:'animal',t:'الشكل',items:MALE.animal.map(function(x){return {l:x[0]}})},
+        {k:'size',t:'الطول',items:MALE.size.map(function(x){return {l:sizeLabel(x[0]),sub:'$'+x[1]}})},
+        {k:'scent',t:'النكهة والرائحة',items:MALE.scent.map(function(x){return {l:x[0],sub:x[1]?'+$'+x[1]:'مجاني'}})}
+      ];
+    }
+    var full=cur().kind===0;
+    return [
+      {k:'kind',t:'النوع',items:FEM.kind.map(function(x){return {l:x}})},
+      {k:'mat',t:'الخامة',items:FEM.mat.map(function(x){return {l:x[0]}})},
+      {k:'shape',t:'شكل الجسم',items:FEM.shape.map(function(x){return {l:x}})},
+      {k:'size',t:full?'الطول':'الحجم',items:(full?FEM.full:FEM.part).map(function(x){return {l:full?x[0]+' سم':x[0],sub:'$'+x[1]}})},
+      {k:'skin',t:'لون البشرة',items:FEM.skin.map(function(x){return {l:x[0],color:x[1]}})},
+      {k:'scent',t:'الرائحة',items:FEM.scent.map(function(x){return {l:x[0],sub:x[1]?'+$'+x[1]:'مجاني'}})}
+    ];
+  }
+  function buildGroup(g){
+    var fs=document.createElement('fieldset');fs.id='g_'+g.k;
+    var lg=document.createElement('legend');lg.textContent=g.t;fs.appendChild(lg);
+    var box=document.createElement('div');box.className='chips';
+    g.items.forEach(function(it,i){
       var l=document.createElement('label');l.className='chip';
-      var inp=document.createElement('input');inp.type='radio';inp.name=id;inp.value=i;
-      inp.addEventListener('change',function(){st[key]=i;update()});
-      var b=document.createElement('b');b.textContent=label(it);
-      l.appendChild(inp);l.appendChild(b);
-      var t=sub(it);if(t){var sm=document.createElement('small');sm.textContent=t;l.appendChild(sm)}
+      var inp=document.createElement('input');inp.type='radio';inp.name='r_'+g.k;inp.value=i;
+      inp.addEventListener('change',function(){
+        cur()[g.k]=i;
+        if(g.k==='kind'){cur().size=0;var old=document.getElementById('g_size');var ng=groups().filter(function(x){return x.k==='size'})[0];old.replaceWith(buildGroup(ng))}
+        update();
+      });
+      l.appendChild(inp);
+      if(it.color){var d=document.createElement('i');d.className='dot';d.style.background=it.color;l.appendChild(d)}
+      var b=document.createElement('b');b.textContent=it.l;l.appendChild(b);
+      if(it.sub){var sm=document.createElement('small');sm.textContent=it.sub;l.appendChild(sm)}
       box.appendChild(l);
     });
+    fs.appendChild(box);return fs;
   }
-  build('gAnimal',ANIMALS,'a',function(i){return i[0]},function(){return ''});
-  build('gSize',SIZES,'s',function(i){return sizeLabel(i[0])},function(i){return '$'+i[1]});
-  build('gScent',SCENTS,'c',function(i){return i[0]},function(i){return i[1]?'+$'+i[1]:'مجاني'});
-  function unit(){return SIZES[st.s][1]+ANIMALS[st.a][1]+SCENTS[st.c][1]}
-  function lines(rows){
-    var dl=document.getElementById('lines');dl.textContent='';
-    rows.forEach(function(r){var d=document.createElement('div'),t=document.createElement('dt'),v=document.createElement('dd');t.textContent=r[0];v.textContent=r[1];d.appendChild(t);d.appendChild(v);dl.appendChild(d)});
+  function render(){
+    var root=document.getElementById('groups');root.textContent='';
+    groups().forEach(function(g){root.appendChild(buildGroup(g))});
+  }
+  function unit(){
+    var c=cur();
+    if(st.cat==='m')return MALE.size[c.size][1]+MALE.animal[c.animal][1]+MALE.scent[c.scent][1];
+    var base=(c.kind===0?FEM.full:FEM.part)[c.size][1];
+    return Math.round(base*FEM.mat[c.mat][1])+FEM.scent[c.scent][1];
+  }
+  function rows(){
+    var r=[['القسم',st.cat==='m'?'رجالي':'نسائي']];
+    groups().forEach(function(g){r.push([g.t,g.items[cur()[g.k]].l])});
+    r.push(['الكمية',String(st.q)]);
+    if(st.pct)r.push(['الخصم',st.pct+'%']);
+    return r;
   }
   function update(){
-    ['gAnimal','gSize','gScent'].forEach(function(id,n){
-      var k=['a','s','c'][n];
-      document.getElementById(id).querySelectorAll('.chip').forEach(function(l,i){
-        var on=i===st[k];l.classList.toggle('on',on);l.querySelector('input').checked=on;
-      });
+    var c=cur();
+    groups().forEach(function(g){
+      var fs=document.getElementById('g_'+g.k);if(!fs)return;
+      fs.querySelectorAll('.chip').forEach(function(l,i){var on=i===c[g.k];l.classList.toggle('on',on);l.querySelector('input').checked=on});
     });
     document.getElementById('qVal').textContent=st.q;
     var base=unit()*st.q,tot=base*(1-st.pct/100);
-    var rows=[['الشكل',ANIMALS[st.a][0]],['المقاس',sizeLabel(SIZES[st.s][0])],['الرائحة',SCENTS[st.c][0]],['الكمية',String(st.q)]];
-    if(st.pct)rows.push(['الخصم',st.pct+'%']);
-    lines(rows);
+    var dl=document.getElementById('lines');dl.textContent='';
+    rows().forEach(function(r){var d=document.createElement('div'),t=document.createElement('dt'),v=document.createElement('dd');t.textContent=r[0];v.textContent=r[1];d.appendChild(t);d.appendChild(v);dl.appendChild(d)});
     document.getElementById('total').textContent=fmt(tot);
     var w=document.getElementById('was');w.textContent=fmt(base);w.hidden=!st.pct;
   }
+  function setCat(c){
+    st.cat=c;
+    document.getElementById('tabM').setAttribute('aria-pressed',c==='m');
+    document.getElementById('tabF').setAttribute('aria-pressed',c==='f');
+    render();update();
+  }
+  document.getElementById('tabM').addEventListener('click',function(){setCat('m')});
+  document.getElementById('tabF').addEventListener('click',function(){setCat('f')});
   document.getElementById('qPlus').addEventListener('click',function(){if(st.q<20){st.q++;update()}});
   document.getElementById('qMinus').addEventListener('click',function(){if(st.q>1){st.q--;update()}});
 
@@ -350,8 +429,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
   });
 
   document.getElementById('copyOrder').addEventListener('click',function(){
-    var base=unit()*st.q,tot=base*(1-st.pct/100);
-    var t=['طلب جديد من موقع رانوكس سميجه للصناعي','الشكل: '+ANIMALS[st.a][0],'المقاس: '+sizeLabel(SIZES[st.s][0]),'الرائحة: '+SCENTS[st.c][0],'الكمية: '+st.q];
+    var tot=unit()*st.q*(1-st.pct/100);
+    var t=['طلب جديد من موقع رانوكس سميجه للصناعي'];
+    rows().forEach(function(r){if(r[0]!=='الخصم')t.push(r[0]+': '+r[1])});
     if(st.pct)t.push('كود الخصم: '+st.code+' ('+st.pct+'%)');
     t.push('السعر: '+fmt(tot));
     var text=t.join('\n');
@@ -359,7 +439,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
     function fail(){var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();var good=false;try{good=document.execCommand('copy')}catch(x){}document.body.removeChild(ta);say(good?'تم نسخ الطلب، الصقه على ديسكورد':'ما قدرت انسخ، اكتب طلبك يدوياً')}
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(ok,fail)}else{fail()}
   });
-  update();
+
+  var gate=document.getElementById('gate');
+  try{if(sessionStorage.getItem('age18')==='1')gate.hidden=true}catch(x){}
+  document.getElementById('gateYes').addEventListener('click',function(){gate.hidden=true;try{sessionStorage.setItem('age18','1')}catch(x){}});
+
+  render();update();
   var tr=document.getElementById('tkTrack'),g=tr.firstElementChild,c=g.cloneNode(true);c.setAttribute('aria-hidden','true');tr.appendChild(c);
 })();
 </script>
